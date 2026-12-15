@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designing with Dynamics — Alex Foster</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="top">
+  <a class="back" href="index.html">&larr; Back</a>
+  <p class="eyebrow">Can a co-design workshop actually work when one partner is living with dementia?</p>
+  <h1>Not if you design it around one type of relationship.</h1>
+
+  <div class="facts">
+    <div>
+      <div class="label">Role</div>
+      <div>Researcher, co-design facilitator</div>
+    </div>
+    <div>
+      <div class="label">Team</div>
+      <div>Long-Jing Hsu (PhD), supervised by Dr. Selma Šabanović &amp; Dr. Chia-Fang Chung</div>
+    </div>
+    <div>
+      <div class="label">Timeline</div>
+      <div>Two workshop iterations, [X months]</div>
+    </div>
+    <div>
+      <div class="label">Methods</div>
+      <div>Diary study, co-design sessions, reflexive thematic analysis</div>
+    </div>
+  </div>
+
+  <div class="summary">
+    <p class="summary-title">Overview</p>
+
+    <div class="summary-cols">
+      <div>
+        <h3>What I produced</h3>
+        <p>Two iterations of co-design workshops with eight dyads, each pairing a person living with dementia and their care partner, and a CHI 2025 paper on what those workshops revealed about relationship dynamics.</p>
+      </div>
+      <div>
+        <h3>How it can be used</h3>
+        <p>Researchers can structure iterative co-design workshops around ongoing reflection on the dyad&rsquo;s dynamic and their own influence on it, instead of fixing the study to a single persona.</p>
+      </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="label">Assignment</div>
+      <p>We were designing a robot to support the relationship between people living with dementia and their informal care partners. Like much HCI research on care partnerships, we started with an assumed persona: that care partners would primarily lead. The question became whether that assumption would hold.</p>
+    </div>
+
+    <div class="summary-row">
+      <div class="label">What I did</div>
+      <p>As a researcher and co-design facilitator, I helped run two iterations of workshops with eight dyads. Each dyad completed a diary study before joining a co-design session, and we analyzed the results using reflexive thematic analysis.</p>
+    </div>
+
+    <div class="summary-row">
+      <div class="label">Finding</div>
+      <p>Relationship dynamics didn&rsquo;t follow a single persona. Some care partners led, others shared decisions equally, and in some pairs the person living with dementia drove the direction. That diversity in relationship dynamics led to multiple design outcomes, not one.</p>
+    </div>
+
+    <div class="summary-row">
+      <div class="label">What changed</div>
+      <p>We stopped treating relationship dynamics as an upfront assumption and started treating them as something to keep checking. Our recommendation is to build ongoing reflection into every stage of co-design, on the dyad&rsquo;s dynamic and on the researchers&rsquo; influence over it.</p>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+
+  <nav class="side">
+    <ul>
+      <li><a href="#context">Context</a></li>
+      <li><a href="#stakes">Stakes</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#findings">Findings</a></li>
+      <li><a href="#recommendations">Recommendations</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section id="context">
+      <h2>Context</h2>
+      <p>
+        Most HCI research on care partnerships starts by building a persona: a single, assumed picture
+        of how power and responsibility move between a care partner and the person living with dementia.
+        We were designing a robot meant to support these relationships, and we started the same way, with
+        an expectation that care partners would lead.
+      </p>
+    </section>
+
+    <section id="stakes">
+      <h2>Stakes</h2>
+      <p>
+        If you design relationship technology around the wrong persona, you&rsquo;re not just slightly off.
+        You risk building something that reinforces one partner&rsquo;s voice at the other&rsquo;s expense. For a
+        population that HCI research has historically treated as needing to be &ldquo;empowered&rdquo; or &ldquo;spoken
+        for,&rdquo; getting the dynamic wrong isn&rsquo;t a design detail. It shapes whose needs the technology
+        actually ends up serving.
+      </p>
+    </section>
+
+    <section id="approach">
+      <h2>Approach</h2>
+      <p>
+        We ran two iterations of co-design workshops with eight dyads, each pairing a person living with
+        dementia and their informal care partner. Every dyad completed a diary study before joining a
+        co-design session, and we analyzed the results using reflexive thematic analysis.
+      </p>
+    </section>
+
+    <section id="findings">
+      <h2>Findings</h2>
+      <p>
+        The single-persona assumption didn&rsquo;t hold. Relationship dynamics varied widely from dyad to dyad.
+        Some care partners did lead, but others shared decisions equally, and in some pairs the person
+        living with dementia drove the direction of the design. That diversity produced genuinely different
+        design outcomes depending on the dyad, not just different preferences within one outcome.
+      </p>
+    </section>
+
+    <section id="recommendations">
+      <h2>Recommendations</h2>
+      <p>
+        We now think researchers need to treat relationship dynamics as something to keep checking, not
+        something to assume upfront. Our recommendation: build ongoing reflection into every stage of a
+        co-design process, on the dyad&rsquo;s dynamic and on the researcher&rsquo;s own influence on it, rather than
+        locking the study design to a single persona from the start. It&rsquo;s a more honest way to design
+        technology meant to support a relationship, not just one person in it.
+      </p>
+    </section>
+
+    <section id="reflection">
+      <h2>Reflection</h2>
+      <p class="placeholder">
+        [What this project changed about how you think or work &mdash; a personal note, in your own words.]
+      </p>
+      <p><a href="https://doi.org/10.1145/3706598.3714105" target="_blank" rel="noopener">Read the paper &rarr;</a></p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const links = document.querySelectorAll('nav.side a[href^="#"]');
+  const items = Array.from(links).map(l => l.parentElement);
+  const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+
+  function onScroll() {
+    let idx = 0;
+    const pos = window.scrollY + 120;
+    sections.forEach((sec, i) => { if (sec && sec.offsetTop <= pos) idx = i; });
+    items.forEach((item, i) => item.classList.toggle('active', i === idx));
+  }
+
+  document.addEventListener('scroll', onScroll);
+  onScroll();
+
+  // Slow, eased scroll when clicking a nav link
+  const SCROLL_DURATION = 1400; // milliseconds: raise for slower, lower for faster
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function smoothScrollTo(targetY, duration) {
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const targetY = Math.max(0, target.offsetTop - 100);
+      if (reduceMotion) {
+        window.scrollTo(0, targetY);
+      } else {
+        smoothScrollTo(targetY, SCROLL_DURATION);
+      }
+      history.replaceState(null, '', link.getAttribute('href'));
+    });
+  });
+</script>
+
+</body>
+</html>

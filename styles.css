@@ -1,164 +1,309 @@
-/* Base styles */
-html {
-    font-size: 16px;
-    scroll-behavior: smooth;
-}
+/* ==========================================================================
+   Portfolio stylesheet
+   One family (system-ui). Hierarchy comes from size, weight, tracking, color
+   and space, never from a second typeface.
 
-body {
-    font-family: 'Times New Roman', Times, serif;
-    line-height: 1.7;
-    margin: 50px auto;
-    max-width: 840px;
-    padding: 0 20px;
-}
+   Per-page background: set it on <body> or override --bg, e.g.
+     <body style="--bg:#E0FAF9">
 
-section {
-    margin-bottom: 35px;
-}
+   Headings use Times New Roman (--font-heading); everything else is system-ui.
 
+   Type treatment: set data-type on <html> to try the variants below.
+     (none)   default
+     light    larger h1
+     quiet    smaller h2 and h3
+   ========================================================================== */
 
-/* Navigation */
-nav {
+/* ---------- Tokens ---------- */
+:root {
+    /* color */
+    --text: rgb(64, 53, 39);
+    --muted: rgba(64, 53, 39, 0.72);
+    --bg: #FBF9F5;
+    --link: #2552c4;
+    --link-soft: rgba(37, 82, 196, 0.35);
+    --rule: #e2e2e2;
+  
+    /* type */
+    --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+            Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  
+    --font-heading: "Times New Roman", Times, serif;
+  
+    --fs-body: 1.0625rem;   /* 17px */
+    --fs-small: 0.875rem;   /* 14px */
+    --fs-h3: 1.125rem;
+    --fs-h2: 1.5rem;
+    --fs-h1: clamp(2.25rem, 1.6rem + 2.2vw, 2.875rem);
+  
+    --lh-body: 1.65;
+    --lh-tight: 1.3;
+  
+    --h1-weight: 400;
+    --h1-tracking: -0.01em;
+    --h2-weight: 400;
+    --h3-weight: 400;
+  
+    /* layout */
+    --page: 880px;
+    --measure: 680px;
+    --gutter: 24px;
+  
+    /* space */
+    --space-1: 8px;
+    --space-2: 14px;
+    --space-3: 24px;
+    --space-4: 44px;
+    --space-5: 90px;
+  }
+  
+  /* ---------- Type variants ---------- */
+  html[data-type="light"] {
+    --h1-tracking: -0.02em;
+    --fs-h1: clamp(2.5rem, 1.7rem + 2.8vw, 3.5rem);
+  }
+  
+  html[data-type="quiet"] {
+    --fs-h2: 1.25rem;
+    --fs-h3: 1.0625rem;
+  }
+  
+  /* ---------- Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  
+  html { -webkit-text-size-adjust: 100%; }
+  
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* ---------- Page wrappers ---------- */
+  /* Single-column page (home, short case studies) */
+  .page {
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--space-5) var(--gutter) 120px;
+  }
+  
+  /* Case study with side nav: put .top above, then .layout > nav.side + main */
+  .top {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 120px var(--gutter) 0 var(--gutter);
+  }
+  
+  .layout {
     display: flex;
-    gap: 25px;
-    margin-bottom: 100px;
-}
-
-nav a {
-    color: black;
-}
-
-/* Intro section */
-.intro {
-    margin-bottom: 60px;
-}
-
-.intro p {
-    font-size: 2.35rem;
-    font-weight: 500;
-    line-height: 140%;
-}
-
-.intro a {
-    font-size: 2.35rem;
-}
-
-/* Typography */
-h1 {
-    font-size: 2.5rem;
-    margin: 0 0 7.5px;
-}
-
-h2 {
-    font-size: 1.75rem;
-    margin: 20px 0 0;
-}
-
-p {
-    font-size: 1.25rem;
-    margin: 0 0 16px 0;
-}
-
-nav p a {
-    font-size: 1.4rem;
-}
-
-.publication p a {
-    font-size: 1.3rem;
-    font-weight: 550;
-}
-
-.publication p {
-    font-size: 1.3rem;
-}
-
-a {
-    font-size: 1.25rem;
-}
-
-a {
-    text-decoration: none;
-    color: #0000FF;
-}
-
-a:hover {
+    align-items: flex-start;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    gap: 0;
+  }
+  
+  .layout > main { flex: 1; min-width: 0; padding: 0; }
+  
+  /* Narrow, centered column for pages without a side nav.
+     Add to both .top and .layout, e.g. <div class="top narrow"> */
+  .narrow { max-width: calc(var(--measure) + 2 * var(--gutter)); }
+  
+  /* ---------- Headings ---------- */
+  h1, h2, h3 { margin: 0; font-family: var(--font-heading); }
+  
+  h1 {
+    font-size: var(--fs-h1);
+    font-weight: var(--h1-weight);
+    letter-spacing: var(--h1-tracking);
+    line-height: var(--lh-tight);
+    max-width: var(--measure);
+    margin-bottom: var(--space-3);
+  }
+  
+  h2 {
+    font-size: var(--fs-h2);
+    font-weight: var(--h2-weight);
+    line-height: 1.4;
+    margin-bottom: var(--space-2);
+  }
+  
+  h3 {
+    font-size: var(--fs-h3);
+    font-weight: var(--h3-weight);
+    line-height: 1.4;
+    margin: var(--space-3) 0 var(--space-1);
+  }
+  
+  /* ---------- Text ---------- */
+  p { margin: 0 0 var(--space-2); }
+  
+  .eyebrow,
+  .meta {
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    margin: 0 0 var(--space-1);
+  }
+  
+  .meta { margin-bottom: var(--space-3); }
+  
+  /* One paragraph that states the outcome, directly under the title */
+  .lede {
+    max-width: var(--measure);
+    font-size: 1.125rem;
+    margin: 0 0 var(--space-3);
+  }
+  
+  .muted { color: var(--muted); font-size: var(--fs-small); }
+  .name { font-weight: 500; }
+  
+  .placeholder { color: var(--muted); font-style: italic; }
+  
+  a {
+    color: #000;
     text-decoration: underline;
-}
-
-::selection {
-    background-color: #0000FF;
-    color: white;
-}
-
-/* About */
-.about p {
-    font-size: 1.5rem;
-}
-
-/* Footer */
-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start; /* Align all columns at the top */
-    margin-top: 60px;
-    margin-bottom: 100px;
-    border-top: 1px solid #ccc;
-    padding-top: 50px;
-    gap: 2rem; /* Space between footer sections */
-    flex-wrap: wrap; /* Responsive wrap on small screens */
-}
-
-/* Make sure each direct child stacks content nicely */
-footer > div, footer > p {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem; /* consistent spacing inside columns */
-    min-width: 150px; /* optional, keep columns from shrinking too small */
-}
-
-footer .footer-nav p {
-    font-weight: bold;
-    font-size: 1.25rem;
-}
-
-footer .contact p {
-    font-weight: bold;
-    font-size: 1.25rem;
-}
-
-.contact {
-    display: flex;
-    gap: 0px;
-    flex-direction: column;
-}
-
-.footer-nav {
-    display: flex;
-    gap: 0px;
-    flex-direction: column;
-}
-
-footer p {
-    font-size: 1.1rem;
-}
-
-footer a {
-    font-size: 1.1rem; 
-}
-
-/* links */
-.links {
-    display: flex;
-    gap: 50px;
-}
-
-/* Images */
-.headshot {
-    width: auto;
-    height: 250px;
+    text-underline-offset: 0.2em;
+  }
+  a:hover { opacity: 0.65; }
+  
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  
+  ul, ol { margin: 0 0 var(--space-2); padding-left: 1.2em; }
+  li { margin-bottom: var(--space-1); }
+  
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: var(--space-4) 0;
+    max-width: var(--measure);
+  }
+  
+  footer { color: var(--muted); font-size: var(--fs-small); margin-top: 60px; }
+  
+  /* ---------- Sections ---------- */
+  section {
+    max-width: var(--measure);
+    margin-bottom: var(--space-4);
+    scroll-margin-top: 100px;
+  }
+  
+  /* Home page: sections fill the narrow centered column */
+  .page > section { max-width: none; }
+  
+  /* ---------- Back link ---------- */
+  .back { display: inline-block; margin-bottom: var(--space-3); }
+  
+  /* ---------- Hero image ---------- */
+  .hero { max-width: var(--measure); margin: 0 0 56px; }
+  .hero img { display: block; width: 100%; height: auto; }
+  
+  /* ---------- Key facts row (role, team, timeline, methods) ---------- */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+    margin: var(--space-3) 0 var(--space-4);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+  .facts .label { color: var(--muted); margin-bottom: 4px; }
+  
+  /* ---------- Summary box ---------- */
+  .summary {
+    border: 1px solid var(--text);
+    padding: 28px 32px 8px;
+    margin: 0 0 var(--space-4);
+  }
+  
+  .summary .summary-title { margin: 0 0 20px; font-weight: 500; }
+  
+  .summary-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-3);
+    border-bottom: 1px solid var(--rule);
+  }
+  .summary-cols h3 { margin: 0 0 var(--space-1); }
+  .summary-cols p { font-size: var(--fs-small); line-height: 1.55; margin: 0; }
+  
+  .summary-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: var(--space-3);
     margin-bottom: 20px;
-}
-
-
-/* Responsiveness */
-
+  }
+  .summary-row .label { font-weight: 500; font-size: var(--fs-small); line-height: var(--lh-body); }
+  .summary-row p { margin: 0; }
+  
+  /* ---------- Side nav ---------- */
+  nav.side {
+    position: sticky;
+    top: 90px;
+    flex: none;
+    width: 200px;
+    padding: 0 16px 120px 0;
+    font-size: var(--fs-small);
+  }
+  nav.side ul { list-style: none; margin: 0; padding: 0; }
+  nav.side li { margin-bottom: 18px; }
+  nav.side a { display: block; }
+  nav.side li.active a { font-weight: 600; }
+  
+  /* ---------- Selected work list ---------- */
+  .work-list { list-style: none; padding: 0; margin: 0; }
+  .work-list li { margin-bottom: var(--space-3); }
+  .work-list .name { font-weight: 500; }
+  
+  /* ---------- Publication row (thumbnail + citation) ---------- */
+  .pub { display: flex; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .pub .thumb {
+    flex: none;
+    width: 150px;
+    height: 150px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .pub .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pub .body { flex: 1; font-size: var(--fs-small); line-height: 1.55; }
+  .pub .title { font-weight: 500; font-size: var(--fs-body); line-height: 1.45; margin-bottom: 4px; }
+  .pub .cite { color: var(--muted); }
+  .pub .links { margin-top: 4px; }
+  .pub .links a { margin-right: var(--space-2); }
+  
+  /* ---------- Responsive ---------- */
+  @media (max-width: 820px) {
+    .top { padding-top: 60px; }
+    .page { padding-top: 60px; }
+    .layout { flex-direction: column; }
+    nav.side {
+      position: static;
+      width: 100%;
+      padding: var(--space-4) 0 var(--space-2);
+    }
+    nav.side li { margin-bottom: 10px; }
+    .layout > main { padding-bottom: 120px; }
+  }
+  
+  @media (max-width: 700px) {
+    .facts { grid-template-columns: 1fr 1fr; }
+    .summary { padding: 24px 20px 8px; }
+    .summary-cols { grid-template-columns: 1fr; gap: 20px; }
+    .summary-row { grid-template-columns: 1fr; gap: 2px; }
+    .pub .thumb { width: 96px; height: 96px; }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
