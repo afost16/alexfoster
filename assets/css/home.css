@@ -299,7 +299,8 @@ html {
   margin: 0;
 }
 
-.site-footer a { display: inline-block; padding: 10px 0; }
+/* Padding enlarges the tap area without spreading the lines apart when the sentence wraps. */
+.site-footer a { padding: 8px 0; }
 
 /* Publications: divided rows, image on the left, details on the right. */
 .pub-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; }
