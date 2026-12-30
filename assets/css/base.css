@@ -241,11 +241,11 @@ section {
 .back { margin-bottom: var(--space-3); padding: 4px 0; }
 .back:hover, .back-link:hover { color: var(--text); }
 
-/* ---------- End of a case study: next project and contact ---------- */
-.case-footer { margin-top: 96px; padding-top: 32px; border-top: 1px solid var(--rule); font-size: var(--fs-body); }
-.case-footer .next > span { display: block; margin-bottom: 4px; font-size: var(--fs-small); }
-.case-footer p { margin: 0 0 var(--space-3); line-height: 1.4; }
-.case-footer p:last-child { margin-bottom: 0; }
+/* ---------- Contact line at the end of every page ---------- */
+.site-footer { margin-top: 96px; padding-top: 8px; text-align: center; font-size: var(--fs-body); color: var(--muted); }
+.site-footer p { margin: 0; }
+/* Padding enlarges the tap area without spreading the lines apart when the sentence wraps. */
+.site-footer a { padding: 8px 0; }
 
 /* ---------- Hero image ---------- */
 .hero { max-width: var(--measure); margin: 0 0 56px; }
