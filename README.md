@@ -37,6 +37,7 @@ GitHub Pages publishes whatever is on `main`. Work on a branch, check it locally
 1. Copy an existing case study page and its stylesheet, and give both the same new name.
 2. Put its images in `assets/images/<name>/`.
 3. Add a card to the "Selected Work" section of `index.html`.
+4. Point the "Next case study" link at the bottom of an existing case study to the new page.
 
 ## Conventions
 
