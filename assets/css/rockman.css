@@ -1,0 +1,33 @@
+/* PBS KIDS case study (rockman.html). Loads after base.css. */
+
+/* Page background */
+body { --bg: #E0FAF9; }
+
+.layout > main { padding-bottom: 120px; }
+
+/* Project pages use Georgia for all text. The home page keeps the sans serif from base.css. */
+:root {
+  --font: Georgia, "Times New Roman", serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+}
+
+/* Project text format: Georgia body, dark headings, lighter text under them. */
+main section > p,
+main section > ul,
+main section > ul li {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+main section > h2,
+main section > h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #222;
+}
+
+main section > h2 { font-size: 1.125rem; line-height: 1.3; margin: 0 0 14px; }
+main section > h3 { font-size: 1.125rem; line-height: 1.4; margin: 28px 0 8px; }
