@@ -214,6 +214,9 @@ html {
 /* Just the project image, no tinted panel behind it. */
 #work .work-visual { aspect-ratio: 3 / 2; background: none; }
 #work .work-visual img { inset: 0; width: 100%; height: 100%; transform: none; box-shadow: none; border-radius: 8px; }
+/* PBS KIDS: the whole screenshot on mint, the same as the top of its case study. */
+#work .tint-pbs { background: #E0FAF9; }
+#work .tint-pbs img { inset: 50% auto auto 50%; width: 84%; height: auto; aspect-ratio: auto; border-radius: 4px; box-shadow: 0 8px 20px rgba(64, 53, 39, 0.18); transform: translate(-50%, -50%); }
 #work .work-soon { border: 1px solid var(--rule); border-radius: 8px; }
 #work .work-soon { padding: 0 12px; text-align: center; }
 
