@@ -1,21 +1,21 @@
 /* PBS KIDS case study (rockman.html). Loads after base.css. */
 
-.top { padding-top: 64px; }
-.layout > main { padding-bottom: 120px; }
-
 /* Hero panel: the PBS KIDS mint sits behind the image, the way the other case study uses its blue. */
 .hero {
   padding: 6% 12%;
   background: #E0FAF9;
   border-radius: 8px;
+  margin-bottom: 36px;
 }
 .hero img { border-radius: 4px; box-shadow: 0 18px 40px rgba(64, 53, 39, 0.2); }
 
 @media (max-width: 700px) {
-  .top { padding-top: 32px; }
   .hero { padding: 8% 6%; }
 }
 
+/* Title block under the image, with the usual section gap after it. */
+.page > header { margin-bottom: var(--space-section); }
+.page > header .lede { margin-bottom: 0; }
 h1 { margin-bottom: 12px; text-wrap: pretty; }
 
 /* Project text format: black headings from base.css, lighter text under them. */
