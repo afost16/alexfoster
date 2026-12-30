@@ -14,6 +14,8 @@ assets/
     <page>.css                   Rules for one page, loaded after base.css
   js/
     case-study-nav.js            Side navigation on case studies
+  documents/
+    alex-foster-resume.pdf       Linked from the home page. Replace the file to update it, keeping the name.
   images/
     home/  publications/         Home page images
     <case-study>/                One folder per case study
