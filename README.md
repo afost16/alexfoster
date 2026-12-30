@@ -14,6 +14,7 @@ assets/
     <page>.css                   Rules for one page, loaded after base.css
   js/
     case-study-nav.js            Side navigation on case studies
+    back-link.js                 Back link on case studies: returns to the same spot on the home page
   documents/
     alex-foster-resume.pdf       Linked from the home page. Replace the file to update it, keeping the name.
   images/
